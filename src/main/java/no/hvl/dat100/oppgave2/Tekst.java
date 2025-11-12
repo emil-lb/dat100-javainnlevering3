@@ -1,43 +1,51 @@
 package no.hvl.dat100.oppgave2;
 
-import no.hvl.dat100.common.TODO;
-import no.hvl.dat100.oppgave1.*;
+import no.hvl.dat100.oppgave1.Innlegg;
 
 public class Tekst extends Innlegg {
 
-	// TODO: objektvariable 
-	
-	public Tekst () {
-		
-	}
-	
-	public Tekst(int id, String bruker, String dato, String tekst) {
-		throw new UnsupportedOperationException(TODO.constructor("Tekst"));
-	}
-	
-	public Tekst(int id, String bruker, String dato, int likes, String tekst) {
-		throw new UnsupportedOperationException(TODO.constructor("Tekst"));
-	}
-	
-	public String getTekst() {
-		throw new UnsupportedOperationException(TODO.method());
+    // Objektvariabel for tekst
+    private String tekst;
 
-	}
+    // Standard tom konstruktør (ikke spesifikt krevet, men god praksis)
+    public Tekst() {
+        super();
+    }
 
-	public void setTekst(String tekst) {
-		throw new UnsupportedOperationException(TODO.method());
-	}
+    // Konstruktør 1: Uten likes, setter likes til 0 via super()
+    public Tekst(int id, String bruker, String dato, String tekst) {
+        // Kaller Innlegg(id, bruker, dato) som setter likes = 0
+        super(id, bruker, dato);
+        this.tekst = tekst;
+    }
 
-	@Override
-	public String toString() {
-		throw new UnsupportedOperationException(TODO.method());
+    // Konstruktør 2: Med likes
+    public Tekst(int id, String bruker, String dato, int likes, String tekst) {
+        // Kaller Innlegg(id, bruker, dato, likes)
+        super(id, bruker, dato, likes);
+        this.tekst = tekst;
+    }
 
-	}
-	
-	// Metoden nedenfor er kun for valgfri oppgave 6
-	public String toHTML() {
-			
-		throw new UnsupportedOperationException(TODO.method());
-				
-	}
+    // Get-metode
+    public String getTekst() {
+        return tekst;
+    }
+
+    // Set-metode
+    public void setTekst(String tekst) {
+        this.tekst = tekst;
+    }
+
+    @Override
+    public String toString() {
+        // Bruker super.toString() for å få de arvede variablene
+        // Format: "TEKST\n" + super.toString() (som er ID\nBruker\nDato\nLikes\n) + "tekst\n"
+        return "TEKST\n" + super.toString() + tekst + "\n";
+    }
+
+    // Metoden nedenfor er kun for valgfri oppgave 6
+    public String toHTML() {
+        // Oppbeholdt for fremtidige oppgaver
+        return null;
+    }
 }
